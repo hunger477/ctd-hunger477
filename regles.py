@@ -109,6 +109,8 @@ def quand_paquet_touche(defense, paquet, degats):
         degats = degats * 2
     elif defense == "firewall" and paquet == "virus":
         degats = degats / 2
+    elif defense == "firewall" and paquet == "chiffre":
+        degats = 0
     return degats
 
 
@@ -130,8 +132,14 @@ def quand_vague_commence(numero):
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
-    bonus = 0
+    if vie == vie_serveur:
+        bonus = 30
+    elif vie >= 10:
+        bonus = 15
+    else:
+        bonus = 0
     return bonus
+
 
 
 # =============================================================================
@@ -156,6 +164,8 @@ def vague(numero):
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
+    if numero >= 6:
+        envoyer("chiffre")
 
 
 # =============================================================================
@@ -194,7 +204,9 @@ couleur="blanc", forme="antenne")
 creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
 creer_amelioration("ids", "B", nom="Sonde longue portée", prix=45, portee=60)
 
-
+creer_paquet("chiffre", nom="Paquet chiffré",
+             vie=80, vitesse=90, attaque=4, recompense=12,
+             couleur="rose", forme="cadenas")
 
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
