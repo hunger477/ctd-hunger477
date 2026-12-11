@@ -124,7 +124,12 @@ def quand_paquet_bloque(paquet, recompense):
 #   numero : le numéro de la vague
 #   on renvoie les crédits donnés au début de la vague (0 = rien)
 def quand_vague_commence(numero):
-    credits = 0
+    credits = 0	
+    if numero % 3 == 0:
+        afficher("Attaque DDoS !", "danger")
+        for i in range(10):
+            envoyer("spam")
+        credits = 20
     return credits
 
 
@@ -155,6 +160,9 @@ def vague(numero):
     if numero >= 3:
         pause(2)
         for i in range(numero - 1):
+            envoyer("ver")
+    if numero >= 4:
+        for i in range(numero // 2):
             envoyer("ver")
     if numero >= 5:
         pause(2)
